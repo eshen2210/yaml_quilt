@@ -303,11 +303,14 @@ def _process_weave(sub_data, base_data, sub_key: str, context: ProcessingContext
 
     # Preserve base_data's structure. Base items matching a sub item by key_name
     # are woven (inherited) with that sub item; all other base items pass through
-    # unchanged. Sub items with no matching base item are dropped.
+    # unchanged. Sub items with no matching base item are appended as-is.
+    woven_sub_items: Set[int] = set()
     result = []
     for item in base_data:
         if isinstance(item, dict) and item.get(key_name) in sub_map:
-            woven_item = copy.deepcopy(sub_map[item[key_name]])
+            matched_sub_item = sub_map[item[key_name]]
+            woven_sub_items.add(id(matched_sub_item))
+            woven_item = copy.deepcopy(matched_sub_item)
             process_inherit(
                 sub_data=woven_item,
                 base_data=item,
@@ -322,6 +325,23 @@ def _process_weave(sub_data, base_data, sub_key: str, context: ProcessingContext
             result.append(woven_item)
         else:
             result.append(item)
+
+    # Sub items with no matching base item are appended as-is.
+    for item in sub_data:
+        if id(item) in woven_sub_items:
+            continue
+        next_item = next_parser.process_next(
+            yaml_data=item,
+            context=ProcessingContext(
+                directory=context.directory,
+                loader=context.loader,
+                variables=context.variables,
+                sub_files=context.sub_files.copy(),
+                file_path=context.file_path,
+            )
+        )
+        result.append(next_item if next_item is not None else item)
+
     return result
 
 

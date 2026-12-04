@@ -119,7 +119,7 @@ These keywords modify `(patch)` inheritance when both the sub and base values ar
 - `(prepend)`: Inserts the sub sequence before the base sequence.
 - `(merge)`: Each index of the sub sequence applies inheritance rules against the matching index of the base sequence.
 - `(weave) <key_name> | <base_key>`: Each index of the sub sequence applies inheritance rules against the matching base `<key_name>` field value, then applies inheritance rules between matching items.
-  - Base items with no matching sub item or non-dictionary base items are kept unchanged. Sub items with no matching base item are dropped.
+  - Base items with no matching sub item or non-dictionary base items are kept unchanged. Sub items with no matching base item are appended asis.
 
 These keywords **do not persist** to child elements and only apply to matching keys at the same depth. If either value is not a sequence, `stitch()` throws `MismatchedValueTypeException`.
 
@@ -162,7 +162,7 @@ weave_key:
 (weave) id | weave_key:
   - id: item1
     (override) data: sub_data1
-  - id: item3 # dropped
+  - id: item3 # appended as-is
     data: sub_data3
 ```
 
@@ -193,6 +193,8 @@ weave_key:
   - id: item2
     data: base_data2
   - unrelated_scalar
+  - id: item3
+    data: sub_data3
 ```
 
 ---

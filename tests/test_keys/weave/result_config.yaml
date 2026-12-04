@@ -4,7 +4,19 @@ root:
     key5:
       - value51
       - value52
-  - 
+  - # Empty, unmatched sub item
   - Scalar_Value
   - - key5: base_value5
     - key6: base_value6
+  # Unmatched sub item with nested structure
+  - key1: sub_value1
+    key2: sub_value2
+  - data1: sub_value1
+    data2:
+      key3: baseValue3
+      key4: baseValue4
+    data4:
+      - key9: baseValue9
+      - key10: baseValue10
+    data5: sub_value5
+  -
