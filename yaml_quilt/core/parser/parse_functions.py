@@ -1,6 +1,8 @@
 import sys
 import os
 
+from ..declarations import DeclarationType
+
 BASE_DIR = os.path.dirname(os.path.dirname(__file__))
 sys.path.append(BASE_DIR)
 
@@ -9,7 +11,10 @@ def remove_key_declaration(data: dict, key: str, declaration: str) -> str:
     """Remove a declaration from a specific key of the YAML data inplace.
        Returns the new key without the declaration"""
 
-    new_key = key.replace(declaration + " ", "")
+    if declaration == DeclarationType.WEAVE:
+        new_key = key.split(DeclarationType.WEAVE_DELIMITER, 1)[1]
+    else:
+        new_key = key.replace(declaration + " ", "")
     new_data = data[key]
     data.pop(key, None)
     data[new_key] = new_data

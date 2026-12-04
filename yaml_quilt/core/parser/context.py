@@ -78,12 +78,13 @@ class ProcessingContext:
         conflicting_sub_list_declarations = {
             DeclarationType.APPEND,
             DeclarationType.PREPEND,
-            DeclarationType.MERGE
+            DeclarationType.MERGE,
+            DeclarationType.WEAVE
         }
         if len(total_sub_declarations.intersection(conflicting_sub_list_declarations)) > 1:
             file_context = f" File: '{self.file_path}'."
             raise ConflictingDeclarationException(
-                f"Key: '{sub_key}' cannot declare more than one of: append, prepend, merge.{file_context}"
+                f"Key: '{sub_key}' cannot declare more than one of: append, prepend, merge, or weave.{file_context}"
             )
 
         return sub_key, sub_declarations

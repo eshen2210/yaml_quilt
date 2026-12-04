@@ -16,6 +16,7 @@ class DeclarationType():
     DEFAULT = "(default)"
     DEFAULT_DELIMITER = " | "
     ENABLE_DELIMITER = " | "
+    WEAVE_DELIMITER = " | "
     CARRYOVER = "(carryover)"
     GLOBAL = "(global)"
 
@@ -31,6 +32,7 @@ class DeclarationType():
     PREPEND = "(prepend)"
     MERGE = "(merge)"
     ENABLE = "(enable)"
+    WEAVE = "(weave)"
 
     # Convenience sets for different declaration categories
 
@@ -49,6 +51,7 @@ class DeclarationType():
         APPEND,
         PREPEND,
         MERGE,
+        WEAVE,
         OPTIONAL,
         DEFAULT
     }
@@ -58,6 +61,7 @@ class DeclarationType():
         APPEND,
         PREPEND,
         MERGE,
+        WEAVE
     }
 
     # Declarations available to variables
@@ -83,7 +87,6 @@ class DeclarationType():
 @dataclass(frozen=True)
 class Declarations:
     """Represents a declaration (keyword) applied to a YAML element."""
-    
     type: DeclarationType
     parsed_key: str
     original_key: str

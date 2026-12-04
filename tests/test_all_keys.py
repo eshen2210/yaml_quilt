@@ -186,3 +186,9 @@ def test_failed_multiple_list_inheritance():
     with pytest.raises(InvalidInstantiationException) as executeInfo:
         stitch(file_path=input_path, directory=TESTS_DIR, Loader=yaml.FullLoader)
     assert executeInfo.type is InvalidInstantiationException
+
+
+def test_weave():
+    input_path = os.path.join(TESTS_DIR, 'test_keys', 'weave', 'sub_config.yaml')
+    expected_path = os.path.join(TESTS_DIR, 'test_keys', 'weave', 'result_config.yaml')
+    assert_result_config(input_path, expected_path, TESTS_DIR)

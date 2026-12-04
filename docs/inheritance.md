@@ -83,6 +83,8 @@ These keywords modify the behavior of `(patch)` inheritance.
 
 These keywords persist to all child elements, including `(patch)` YAMLs within those child elements.
 
+If the sub and base key/values are equal, inheritance is skipped and `stitch()` will not throw `NoOverrideException`.
+
 ```yaml
 # Base YAML
 (abstract) required_key:
@@ -109,13 +111,15 @@ shared_key: sub_shared
 
 ---
 
-## `(append)`, `(prepend)`, `(merge)`
+## `(append)`, `(prepend)`, `(merge)`, `(weave)`
 
 These keywords modify `(patch)` inheritance when both the sub and base values are sequences.
 
 - `(append)`: Appends the sub sequence after the base sequence.
 - `(prepend)`: Inserts the sub sequence before the base sequence.
 - `(merge)`: Each index of the sub sequence applies inheritance rules against the matching index of the base sequence.
+- `(weave) <key_name> | <base_key>`: Each index of the sub sequence applies inheritance rules against the matching base `<key_name>` field value, then applies inheritance rules between matching items.
+  - Base items with no matching sub item or non-dictionary base items are kept unchanged. Sub items with no matching base item are dropped.
 
 These keywords **do not persist** to child elements and only apply to matching keys at the same depth. If either value is not a sequence, `stitch()` throws `MismatchedValueTypeException`.
 
@@ -133,6 +137,12 @@ merge_key:
 override_key:
   - base_key3: data3
   - base_key4: data4
+weave_key:
+  - id: item1
+    data: base_data1
+  - id: item2
+    data: base_data2
+  - unrelated_scalar
 ---
 # Sub YAML
 (patch): path/to/base.yaml
@@ -149,6 +159,11 @@ override_key:
 (override) override_key:
   - sub_key1: data1
   - sub_key2: data2
+(weave) id | weave_key:
+  - id: item1
+    (override) data: sub_data1
+  - id: item3 # dropped
+    data: sub_data3
 ```
 
 Renders to:
@@ -172,6 +187,12 @@ merge_key:
 override_key:
   - sub_key1: data1
   - sub_key2: data2
+weave_key:
+  - id: item1
+    data: sub_data1
+  - id: item2
+    data: base_data2
+  - unrelated_scalar
 ```
 
 ---
