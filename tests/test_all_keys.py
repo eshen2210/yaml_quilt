@@ -192,3 +192,9 @@ def test_weave():
     input_path = os.path.join(TESTS_DIR, 'test_keys', 'weave', 'sub_config.yaml')
     expected_path = os.path.join(TESTS_DIR, 'test_keys', 'weave', 'result_config.yaml')
     assert_result_config(input_path, expected_path, TESTS_DIR)
+
+
+def test_weave_sub_item_declarations():
+    input_path = os.path.join(TESTS_DIR, 'test_keys', 'weave_declarations', 'sub_config.yaml')
+    expected_path = os.path.join(TESTS_DIR, 'test_keys', 'weave_declarations', 'result_config.yaml')
+    assert_result_config(input_path, expected_path, TESTS_DIR)

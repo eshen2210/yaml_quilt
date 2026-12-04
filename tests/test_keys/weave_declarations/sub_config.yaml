@@ -1,0 +1,6 @@
+(patch): test_keys/weave_declarations/patch.yaml
+(weave) id | root:
+  - id: item2
+    data: sub_data2
+    nested:
+      (patch): test_keys/weave_declarations/nested_patch.yaml

@@ -1,0 +1,7 @@
+root:
+  - id: item1
+    data: base_data1
+  - id: item2
+    data: sub_data2
+    nested:
+      nested_key: nested_value

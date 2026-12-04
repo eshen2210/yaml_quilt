@@ -327,20 +327,11 @@ def _process_weave(sub_data, base_data, sub_key: str, context: ProcessingContext
             result.append(item)
 
     # Sub items with no matching base item are appended as-is.
+    # Sub item declarations are woven into base data.
     for item in sub_data:
         if id(item) in woven_sub_items:
             continue
-        next_item = next_parser.process_next(
-            yaml_data=item,
-            context=ProcessingContext(
-                directory=context.directory,
-                loader=context.loader,
-                variables=context.variables,
-                sub_files=context.sub_files.copy(),
-                file_path=context.file_path,
-            )
-        )
-        result.append(next_item if next_item is not None else item)
+        result.append(item)
 
     return result
 
